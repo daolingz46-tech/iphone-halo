@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta name="description" content="iPhone Halo 概念发布体验。转动机身，拨动光环，探索一束光如何穿过三枚镜头，抵达屏幕。">
+  <title>iPhone Halo · 光，自有引力。</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="iPhone Halo · 光，自有引力。">
+  <meta property="og:description" content="独立概念设计。拉动光环、拆开镜组，带走属于你的光纹壁纸。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-28 16 16)'%3E%3Cellipse cx='16' cy='16' rx='15' ry='7' stroke='%23ff4b15' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%231c1917'/%3E%3C/g%3E%3C/svg%3E">
+  <style>{{style}}</style>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="apple" viewBox="12.18 2.3 23.1 27.15">
+  <path fill="currentColor" stroke="none" d="{{apple}}"/>
+ </symbol>
+ <symbol id="play" viewBox="0 0 24 24">
+  <path fill="currentColor" stroke="none" d="M5.6 4.3c0-1.67 1.23-2.45 2.69-1.6l12.18 7.52c1.55.92 1.55 2.61 0 3.53L8.29 21.28c-1.46.88-2.69.07-2.69-1.61z"/>
+ </symbol>
+ <symbol id="pause" viewBox="0 0 24 24">
+  <path fill="currentColor" stroke="none" d="M5.2 4.2a1 1 0 0 1 1-1h2.6a1 1 0 0 1 1 1v15.6a1 1 0 0 1-1 1H6.2a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h2.6a1 1 0 0 1 1 1v15.6a1 1 0 0 1-1 1h-2.6a1 1 0 0 1-1-1z"/>
+ </symbol>
+ <symbol id="info" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-6"/><circle cx="12" cy="7.05" r=".4" stroke-width="1.75"/>
+ </symbol>
+ <symbol id="upRight" viewBox="0 0 24 24"><path d="M5.3 18.7 18.4 5.6M6.9 5.6h11.5v11.5"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M3.9 9a8.46 8.46 0 1 1-.1 5.85M3.7 3.9v5.5h5.5"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24">
+  <path d="M3.9 6.88h2.4c.65 0 1.2-.33 1.46-.82l.72-1.35c.27-.53.83-.86 1.45-.86h4.14c.62 0 1.18.33 1.45.86l.72 1.35c.26.49.81.82 1.46.82h2.4a2.2 2.2 0 0 1 2.18 2.22v8.65A2.26 2.26 0 0 1 20 20H4a2.26 2.26 0 0 1-2.28-2.25V9.1A2.2 2.2 0 0 1 3.9 6.88Z"/><circle cx="12" cy="13" r="4.05"/>
+ </symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5.65 5.65 12.7 12.7m-12.7 0 12.7-12.7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3.1v12.4m-4.7-4.6 4.7 4.84 4.7-4.84M3.5 16v2.6a2.3 2.3 0 0 0 2.3 2.3h12.4a2.3 2.3 0 0 0 2.3-2.3V16"/></symbol>
+ <symbol id="drag" viewBox="0 0 28 20"><path d="M9.2 14.7c-4.83-.73-7.1-2.55-7.1-4.8 0-2.74 5.32-4.95 11.9-4.95s11.92 2.21 11.92 4.95c0 2.6-4.48 4.73-10.74 4.95M19 11.4l-3.87 3.46L19 18"/></symbol>
+</svg>
+<main data-stage="0" id="experience" aria-label="iPhone Halo 概念发布">
+ <div id="filmGround" aria-hidden="true"><span id="filmGhost">Halo</span></div>
+ <div id="world" aria-hidden="true">
+  <div id="shadow"></div>
+  <canvas id="scene"></canvas>
+ </div>
+ <div class="layout">
+  <header>
+    <button class="brand" aria-label="iPhone Halo，返回初始视图">
+      <svg class="brand-icon"><use href="#apple"/></svg><span>iPhone <em>Concept</em></span>
+    </button>
+    <nav class="chapters" aria-label="选择体验章节">
+      <button data-chapter="0" aria-pressed="true">外观设计</button>
+      <button data-chapter="1" aria-pressed="false">影像系统</button>
+      <button data-chapter="2" aria-pressed="false">屏幕体验</button>
+    </nav>
+    <div class="tools">
+     <button class="sound" aria-label="开启音效" aria-pressed="false">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">音效关</span>
+     </button>
+     <span class="vline"></span>
+     <button id="about" aria-haspopup="dialog">设计手记<svg><use href="#upRight"/></svg></button>
+    </div>
+  </header>
+  <div id="actor" role="button" tabindex="0" aria-label="旋转 iPhone。左右拖动或按方向键旋转，轻点翻面。" aria-describedby="gesture"></div>
+  <section class="copy" id="hero">
+    <h1><span>iPhone</span> <em>Halo</em></h1>
+    <p class="lead">光，自有引力。</p>
+    <button id="watch" class="pill" aria-label="播放 24 秒概念短片">
+      <svg><use href="#play"/></svg>观看短片<span class="time">00:24</span>
+    </button>
+  </section>
+  <section id="optics" class="copy detail" hidden>
+    <h2><span>Halo</span> <em>Optics</em></h2>
+    <p class="lead">看见光的路径。</p>
+    <button id="unfold" class="pill"><svg width="20" height="20" viewBox="0 0 24 24"><path d="m12 2.5 10 5.4-10 5.4L2 7.9zM2 12.1l10 5.44 10-5.44M2 16.6 12 22l10-5.4"/></svg><span>合拢镜组</span></button>
+  </section>
+  <section id="display" class="copy detail" hidden>
+    <h2><span>Halo</span> <em>Flow</em></h2>
+    <p class="lead">指尖落下，光起涟漪。</p>
+    <button id="wallpaper" class="pill"><svg><use href="#download"/></svg>保存壁纸</button>
+  </section>
+  <footer>
+    <div class="finish">
+     <div class="palette" role="group" aria-label="机身颜色">
+      <button data-color="0" aria-label="月白银" aria-pressed="true"><i></i></button>
+      <button data-color="1" aria-label="日冕橙" aria-pressed="false"><i></i></button>
+      <button data-color="2" aria-label="雾凇蓝" aria-pressed="false"><i></i></button>
+      <button data-color="3" aria-label="蚀影黑" aria-pressed="false"><i></i></button>
+     </div>
+     <output id="finishName" aria-live="polite">月白银</output>
+    </div>
+    <div class="wheel-area">
+      <div id="wheel" tabindex="0" role="slider" aria-label="旋转机身" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+       <div class="scale" aria-hidden="true"><div id="ticks"></div></div>
+       <span class="needle"></span>
+       <span class="caption" id="gesture"><svg><use href="#drag"/></svg><span>拖动旋转</span></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="circle" id="reset" aria-label="复位视角" data-tip="复位视角"><svg><use href="#undo"/></svg></button>
+      <button class="circle" id="capture" aria-label="拍下海报" aria-haspopup="dialog" data-tip="拍下海报"><svg><use href="#camera"/></svg></button>
+    </div>
+  </footer>
+ </div>
+ <section id="film" hidden role="dialog" aria-modal="true" aria-label="iPhone Halo 概念短片">
+   <div class="filmTitle"><span id="rubric"></span><span id="filmHeadline"></span></div>
+   <div id="filmEnd" aria-hidden="true"><span>iPhone</span> <em>Halo</em></div>
+   <div class="filmTop">
+    <span class="filmBrand"><svg><use href="#apple"/></svg>iPhone <em>Halo</em></span>
+    <div class="tools">
+      <button class="sound" aria-label="开启音效" aria-pressed="false">
+       <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+       <span class="sound-label">音效关</span>
+      </button>
+      <button id="exitFilm" class="circle" aria-label="退出短片"><svg><use href="#close"/></svg></button>
+    </div>
+   </div>
+   <button id="filmSurface" aria-label="暂停短片" tabindex="-1"></button>
+   <div class="transport">
+    <button id="playPause" class="filmToggle" aria-label="暂停短片"><svg><use href="#pause"/></svg></button>
+    <span id="counter">00:00</span>
+    <div class="rail">
+      <div class="progress"><div></div></div>
+      <input id="scrub" type="range" min="0" max="24" value="0" step="0.01" aria-label="短片播放进度">
+    </div>
+    <span>00:24</span>
+   </div>
+ </section>
+ <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<dialog id="notebook" class="sheet" aria-labelledby="noteHeading">
+ <button class="circle exit" data-close aria-label="关闭设计手记"><svg><use href="#close"/></svg></button>
+ <div class="paper">
+  <div class="plan" aria-hidden="true">
+    <svg id="blueprint" viewBox="0 0 400 510"></svg>
+    <div class="plate-number"><span>iPhone <em>Halo</em></span><span>Fig. 01</span></div>
+  </div>
+  <div class="note">
+   <h2 id="noteHeading">设计手记</h2>
+   <p>画下第一个圆时，我想的是镜头。把它拉长，绕过机身，再把一端藏到背后，就有了 Halo。</p>
+   <p>把光环往外拉，再松手。看它掠过金属边缘，穿过镜组，最后在屏幕里漾开。</p>
+   <div class="note-links">
+    <button data-go="0"><span>外观设计</span>轻点翻面，长按蓄光<svg><use href="#upRight"/></svg></button>
+    <button data-go="1"><span>影像系统</span>滑动拆开主摄镜组<svg><use href="#upRight"/></svg></button>
+    <button data-go="2"><span>屏幕体验</span>拨动光纹，保存壁纸<svg><use href="#upRight"/></svg></button>
+   </div>
+   <p class="legal">独立概念设计，非 Apple 官方产品。镜组为艺术演绎。</p>
+  </div>
+ </div>
+</dialog>
+<dialog id="print" class="sheet" aria-labelledby="printHeading">
+ <button class="circle exit" data-close aria-label="关闭海报"><svg><use href="#close"/></svg></button>
+ <div class="printArea">
+  <div class="proof"><canvas id="poster" width="1440" height="1800" role="img" aria-label="定格的 iPhone Halo 海报"></canvas></div>
+  <div class="printInfo">
+   <h2 id="printHeading">光的定格</h2>
+   <p class="captionPrint"><i></i><span></span></p>
+   <button class="pill" id="savePoster"><svg><use href="#download"/></svg>保存海报</button>
+   <small>PNG &nbsp;·&nbsp; 1440 × 1800</small>
+  </div>
+ </div>
+</dialog>
+<script>{{script}}</script>
+<script type="text/plain" id="licenses">
+{{licenses}}
+</script>
+</body></html>

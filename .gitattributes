@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.woff2 binary
+docs/index.html -diff linguist-generated=true
+assets/fallback/* linguist-generated=true
+assets/HaloCN.woff2 linguist-generated=true
