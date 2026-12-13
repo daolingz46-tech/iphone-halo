@@ -697,18 +697,37 @@ function hover(e) {
   state.py = clamp(y, -1, 1) * factor;
   wake();
 }
-function setSound() {
-  const allowed = sound.toggle();
-  if (allowed == null) {
-    toast('此浏览器暂不支持音效');
-    return;
-  }
+function syncSound() {
+  const allowed = sound.enabled;
   for (const el of $$('.sound')) {
     el.setAttribute('aria-pressed', allowed);
     el.setAttribute('aria-label', allowed ? '关闭音效' : '开启音效');
     el.querySelector('.sound-label').textContent = allowed ? '音效开' : '音效关';
   }
+}
+function setSound() {
+  if (sound.toggle(!film?.playing) == null) {
+    toast('此浏览器暂不支持音效');
+    return;
+  }
+  syncSound();
   if (film?.playing) film.retimeAudio();
+}
+
+// Run before the chapter, dial and film handlers so the first action is audible.
+function activateAudio(event) {
+  if (!event.isTrusted || !sound.enabled || event.target.closest?.('.sound')) return;
+  if (
+    event.type === 'pointerdown' &&
+    event.pointerType !== 'mouse' &&
+    !navigator.userActivation?.isActive
+  )
+    return;
+  const action = event.target.closest?.('button, input, #actor, #wheel');
+  sound.unlock(Boolean(action));
+}
+for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+  document.addEventListener(type, activateAudio, { capture: true, passive: true });
 }
 function freeze(flag) {
   if (flag && pointer) cancelGrip();
@@ -796,4 +815,6 @@ hud(view);
 stage.render(view, palette);
 film = createFilm({ wake, layout, sound, freeze, getScene });
 extras = createExtras({ freeze, getScene, toast, sound, sceneTo });
+syncSound();
+sound.start();
 wake();

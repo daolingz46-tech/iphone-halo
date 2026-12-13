@@ -173,18 +173,29 @@ const prefix = 'checks/' + key + '-';
       0,
     );
     mark('boot');
-    await press('.layout .sound');
-    await delay(160);
-    assert.equal(await loc('.layout .sound').getAttribute('aria-pressed'), 'true');
-    if (engine === chromium) assert(await check(() => outputAudio.length > 0));
-    mark('sound');
+    const checkSound = async (on) => {
+      for (const selector of ['.layout .sound', '#film .sound']) {
+        const btn = loc(selector);
+        assert.equal(await btn.getAttribute('aria-pressed'), String(on));
+        assert.equal(await btn.getAttribute('aria-label'), on ? '关闭音效' : '开启音效');
+        assert.equal(await btn.locator('.sound-label').textContent(), on ? '音效开' : '音效关');
+      }
+    };
+    await checkSound(true);
+    mark('sound-default');
     let cx = mobile ? 199 : 957,
       cy = mobile ? 458 : 450;
     const d1 = await drag(cx, cy, mobile ? 111 : 250, mobile ? 3 : 43);
     await delay(333);
     const v1 = await range();
     assert(v1 >= 42 && v1 < 185, 'drag phone ' + v1 + ' during ' + d1);
+    if (engine === chromium) assert(await check(() => outputAudio.length > 0));
     mark('drag');
+    await press('.layout .sound');
+    await checkSound(false);
+    await press('.layout .sound');
+    await checkSound(true);
+    mark('sound-toggle');
     await snap('turn');
     await press('#reset');
     await ready();
@@ -299,7 +310,7 @@ const prefix = 'checks/' + key + '-';
     await press('#playPause');
     await delay(464);
     await press('#film .sound');
-    assert.equal(await loc('#film .sound').getAttribute('aria-pressed'), 'false');
+    await checkSound(false);
     await press('#filmSurface');
     await delay(180);
     assert(await loc('#film').evaluate((e) => e.classList.contains('paused')));

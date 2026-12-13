@@ -1,14 +1,22 @@
 // A tiny instrument for the dial, the lens movement and the original 24-second score.
 export function audioDeck() {
+  const A = window.AudioContext || window.webkitAudioContext;
+  // The visitor's preference is separate from the browser's permission to play.
   let ac,
     bus,
     noise,
     filmBus,
-    enabled = false,
+    enabled = Boolean(A),
+    intro = true,
+    resumeOnShow = false,
     holdNode = null,
-    prevTick = 0;
+    prevTick = -Infinity;
   const scale = [220, 277.1826, 329.628, 415.305, 493.883, 554.365, 659.255, 830.61];
-  const A = window.AudioContext || window.webkitAudioContext;
+  function playIntro() {
+    if (!intro || !enabled || document.hidden || ac.state !== 'running') return;
+    intro = false;
+    note(2);
+  }
   function init() {
     if (!A) return false;
     try {
@@ -21,10 +29,23 @@ export function audioDeck() {
         const w = noise.getChannelData(0);
         for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
       }
-      if (ac.state === 'suspended') ac.resume().catch(() => {});
       return true;
     } catch {
       return false;
+    }
+  }
+  // Let an allowed context start naturally. A suspended one waits for real input.
+  function start() {
+    if (!enabled || document.hidden || ac || !init()) return;
+    ac.onstatechange = playIntro;
+    playIntro();
+  }
+  function unlock(hasOwnSound = false) {
+    if (!enabled || document.hidden) return;
+    if (hasOwnSound) intro = false;
+    if (!ac) start();
+    if (ac && (ac.state === 'suspended' || ac.state === 'interrupted')) {
+      ac.resume().catch(() => {}); // retry on the next gesture if playback is still restricted
     }
   }
   function gain(out, when, attack, len, peak) {
@@ -178,6 +199,8 @@ export function audioDeck() {
     for (let i = 0; i < 3; i++) key(21 + i * 0.21, [440, 554.365, 659.255][i], 3, 0.066, 0.028);
   }
   return {
+    start,
+    unlock,
     note,
     tick,
     shutter,
@@ -187,25 +210,32 @@ export function audioDeck() {
     get enabled() {
       return enabled;
     },
-    toggle() {
+    toggle(chime = true) {
+      intro = false;
       if (enabled) {
         stop();
         hold(false);
         enabled = false;
-        bus.gain.setTargetAtTime(0.00001, ac.currentTime, 0.019);
+        if (bus) bus.gain.setTargetAtTime(0.00001, ac.currentTime, 0.019);
         return false;
       }
       if (!init()) return null;
       bus.gain.cancelScheduledValues(ac.currentTime);
       bus.gain.setTargetAtTime(0.66, ac.currentTime, 0.005);
       enabled = true;
-      note(2);
+      unlock();
+      if (chime) note(2);
       return true;
     },
     suspend(flag) {
-      if (!ac || !enabled) return;
-      if (flag) ac.suspend().catch(() => {});
-      else ac.resume().catch(() => {});
+      if (flag) {
+        resumeOnShow = ac?.state === 'running';
+        if (resumeOnShow) ac.suspend().catch(() => {});
+      } else {
+        if (!ac) start();
+        else if (enabled && resumeOnShow) ac.resume().catch(() => {});
+        resumeOnShow = false;
+      }
     },
   };
 }

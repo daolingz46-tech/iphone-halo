@@ -39,6 +39,15 @@ test('the page has no external asset references', () => {
   assert.match(markup, /id="scrub"[^>]+max="24"/);
 });
 
+test('home and film ship with the same on-by-default sound preference', () => {
+  const markup = html.split('<script>')[0];
+  assert.equal(
+    (markup.match(/class="sound" aria-label="关闭音效" aria-pressed="true"/g) || []).length,
+    2,
+  );
+  assert.equal((markup.match(/class="sound-label">音效开</g) || []).length, 2);
+});
+
 test('all fallback renders are present, intact and embedded', () => {
   const dir = 'assets/fallback';
   const views = embedViews(dir);

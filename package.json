@@ -1,6 +1,6 @@
 {
   "name": "iphone-halo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "An independent iPhone concept built with Three.js, GLSL and Web Audio. Offline in a single HTML file.",
@@ -18,6 +18,7 @@
     "dev": "node scripts/dev.mjs",
     "bake": "node scripts/bake.mjs",
     "test": "node --test tests/build.test.mjs",
+    "test:audio": "node tests/audio.cjs",
     "test:ui": "node tests/interactions.cjs",
     "test:mobile": "node tests/interactions.cjs --mobile",
     "test:canvas": "node tests/interactions.cjs --canvas",

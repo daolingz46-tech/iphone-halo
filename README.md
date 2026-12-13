@@ -18,7 +18,9 @@
 | 影像系统 | 左上方向拖动拆开主摄镜组，反向拖动合拢。 |
 | 屏幕体验 | 拨动光纹，生成一张 1179 × 2556 的 PNG 壁纸。 |
 | 定格 | 选择四种配色之一，在任意场景拍下 1440 × 1800 海报。 |
-| 短片 | 站内的 24 秒动画支持暂停、拖动进度和独立开关音效。 |
+| 短片 | 站内的 24 秒动画支持暂停和拖动进度，配乐跟随播放位置。 |
+
+交互音效和短片原声默认开启。浏览器若限制自动播放，首次点击、触摸或按键时会自动尝试启用声音。页面与短片共用右上角的声音开关，静音会持续到本次页面关闭或刷新。
 
 键盘可用 Tab 选中控件。聚焦机身或刻度后，用方向键微调，按住 Shift 加大步幅。短片播放时按空格暂停或继续，左右键跳转两秒，Esc 退出。设备不支持硬件 WebGL 2 时，页面会切换到 Canvas 2D 备用视图。
 
@@ -62,9 +64,10 @@ npm test
 npm run test:ui
 npm run test:mobile
 npm run test:canvas
+npm run test:audio
 ```
 
-这些测试在离线模式下运行，截图与结果写入未跟踪的 `checks/` 目录。附加 `-- --quick` 可跳过整段短片播放。
+交互测试在离线模式下运行，截图与结果写入未跟踪的 `checks/` 目录。附加 `-- --quick` 可跳过整段短片播放。音频测试用本地构建模拟允许和限制自动播放的浏览器，采样音量开关之后的信号。
 
 - 改了机身、镜组或配色时，在支持 WebGL 2 的浏览器环境运行 `npm run bake`，更新备用视图。用 `npm run bake -- checks/views` 可以先把结果输出到其他目录。
 - 改了中文文案时，如需扩充字体子集，在 Python 虚拟环境中运行 `python -m pip install -r scripts/requirements.txt`，再运行 `python scripts/subset.py path/to/NotoSansSC-VF.ttf`。请使用 Noto Sans SC 可变字体并核对随附的许可文本。
@@ -72,7 +75,7 @@ npm run test:canvas
 
 ## English
 
-An independent, interactive iPhone concept. Pull the light ring and release it, rotate the device, separate the camera elements or make a wallpaper. The 24-second film runs in real time with a synthesized score.
+An independent, interactive iPhone concept. Pull the light ring and release it, rotate the device, separate the camera elements or make a wallpaper. The 24-second film runs in real time with a synthesized score. Sound is on by default. If autoplay is restricted, the first interaction activates audio. The page and film share one mute button.
 
 [Try the demo](https://daolingz46-tech.github.io/iphone-halo/) or open `docs/index.html` offline. To develop, use Node.js 20+, run `npm ci`, then `npm run dev`. Run `npm run build` to regenerate the standalone file and `npm test` to verify it. The interface is in Simplified Chinese.
 
